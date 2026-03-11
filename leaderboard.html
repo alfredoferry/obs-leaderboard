@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+
+<style>
+
+body{
+margin:0;
+background:transparent;
+font-family:Arial;
+}
+
+.table{
+width:1920px;
+height:1080px;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+table{
+border-collapse:collapse;
+width:1200px;
+font-size:42px;
+color:white;
+}
+
+tr{
+background:#111;
+border-bottom:3px solid #333;
+}
+
+td{
+padding:20px;
+text-align:center;
+}
+
+.team{
+text-align:left;
+}
+
+.logo{
+width:60px;
+height:60px;
+}
+
+.pos{
+font-weight:bold;
+}
+
+.header{
+background:#ff9900;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="table">
+<table id="board">
+<thead>
+<tr class="header">
+<td>POS</td>
+<td></td>
+<td class="team">TEAM</td>
+<td>W</td>
+<td>L</td>
+<td>DIFF</td>
+<td>P</td>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+</div>
+
+<script>
+
+const sheet = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQK9E4jtGNu2CKdEQKLx9joonyHTvz_3bSAgP8HiJ1fxGB9nbZILY-S1WA21x8XFseD1qLbVwz6MbHN/pub?gid=1775735440&single=true&output=csv";
+
+fetch(sheet)
+.then(res => res.text())
+.then(data => {
+
+let rows = data.split("\n").slice(1);
+
+let tbody = document.querySelector("#board tbody");
+
+rows.forEach(r=>{
+
+let c = r.split(",");
+
+let tr = document.createElement("tr");
+
+tr.innerHTML = `
+<td class="pos">${c[0]}</td>
+<td><img class="logo" src="${c[1]}"></td>
+<td class="team">${c[2]}</td>
+<td>${c[3]}</td>
+<td>${c[4]}</td>
+<td>${c[5]}</td>
+<td>${c[6]}</td>
+`;
+
+tbody.appendChild(tr);
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
